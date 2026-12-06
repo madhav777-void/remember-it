@@ -350,6 +350,55 @@
     color: var(--text-muted);
     margin-top: 2px;
   }
+
+  /* Google Sign-In Button */
+  .btn-google-signin {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 2px solid #DADCE0;
+    border-radius: var(--radius-full);
+    padding: 13px 20px;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #3C4043;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+    margin-bottom: 16px;
+  }
+
+  .btn-google-signin:hover {
+    background: #F8FAFC;
+    border-color: #4285F4;
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.16);
+    transform: translateY(-1px);
+  }
+
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 4px 0 18px;
+  }
+
+  .auth-divider::before,
+  .auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1.5px;
+    background: var(--surface-border);
+  }
 </style>
 {% endblock %}
 
@@ -424,6 +473,19 @@
       </button>
     </div>
 
+    <!-- Google Sign-In CTA -->
+    <a href="/auth/google" class="btn-google-signin" id="btnGoogleSignIn">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+      </svg>
+      <span>Continue with Google</span>
+    </a>
+
+    <div class="auth-divider">or sign in with phone / link code</div>
+
     <!-- Quick Demo Accounts -->
     <div class="demo-accounts-bar">
       <div class="demo-accounts-title">
@@ -443,17 +505,17 @@
     <!-- Tab 1: Login Form -->
     <form id="formLogin" class="auth-form active" action="/auth/login" method="POST">
       <div class="form-group">
-        <label for="loginPhone" class="form-label">Phone Number</label>
+        <label for="loginPhone" class="form-label">Phone Number or Email</label>
         <input 
-          type="tel" 
+          type="text" 
           id="loginPhone" 
           name="phone" 
           class="form-input" 
-          placeholder="e.g. 9876543210" 
+          placeholder="e.g. 9876543210 or bimal.hazarika@gmail.com" 
           required 
-          autocomplete="tel"
+          autocomplete="username"
         >
-        <span class="helper-text">Enter your 10-digit mobile number</span>
+        <span class="helper-text">Enter your 10-digit mobile number or linked email</span>
       </div>
 
       <div class="form-group">
@@ -548,15 +610,15 @@
         </div>
 
         <div class="form-group">
-          <label for="regLinkedPhone" class="form-label">Connected Patient's Phone Number</label>
+          <label for="regLinkedPhone" class="form-label">Connected Patient's Link Code, Phone, or Email</label>
           <input 
-            type="tel" 
+            type="text" 
             id="regLinkedPhone" 
             name="linked_patient_phone" 
             class="form-input" 
-            placeholder="e.g. 9876543210 (Demo Patient)"
+            placeholder="e.g. REM-7301 or 9876543210"
           >
-          <span class="helper-text">Enter the patient's phone to link your accounts together</span>
+          <span class="helper-text">Enter the patient's Link Code, phone, or Gmail to link accounts together</span>
         </div>
       </div>
 

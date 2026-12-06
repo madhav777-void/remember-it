@@ -272,10 +272,12 @@
 <div class="patient-summary-card">
   <div class="patient-header-row">
     <div style="display: flex; align-items: center; gap: 16px;">
-      <div class="patient-avatar-box">🧓</div>
+      <div class="patient-avatar-box" style="overflow: hidden; padding: 0;">
+        <img src="{{ patient.photo if patient.photo else '/static/images/patient_bimal.jpg' }}" alt="{{ patient.name }}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='🧓';">
+      </div>
       <div class="patient-details">
         <h3>{{ patient.name }} (Linked Patient)</h3>
-        <p>Age: {{ patient.age }} • Mild Cognitive Impairment (Dementia Stage 2)</p>
+        <p>Age: {{ patient.age }} • {{ patient.condition|default('Mild Cognitive Impairment') }} • Link Code: <strong>{{ patient.link_code|default('REM-7301') }}</strong></p>
       </div>
     </div>
     
@@ -288,6 +290,17 @@
         <span>{{ patient.last_mood.emoji if patient.last_mood else '😊' }}</span>
         <span>Today's Mood: {{ patient.last_mood.label if patient.last_mood else 'Happy & Calm' }}</span>
       </div>
+    </div>
+  </div>
+
+  <!-- 🔗 Account Linking Bar (Caregiver <-> Patient) -->
+  <div style="background: #F0F9FF; border: 1.5px solid #BAE6FD; border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+    <div style="font-size: 0.9rem; color: #0369A1; font-weight: 700;">
+      🔗 <strong>Your Caregiver Link Code:</strong> {{ user.link_code|default('REM-4202') }} • Link another patient by Code, Phone, or Gmail:
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+      <input type="text" id="caregiverLinkInput" placeholder="e.g. REM-7301 or Patient Gmail/Phone" style="padding: 8px 12px; border: 1.5px solid #7DD3FC; border-radius: 999px; font-size: 0.88rem; min-width: 220px;">
+      <button type="button" id="btnCaregiverLinkPatient" class="btn-voice-speak" style="padding: 8px 16px; font-size: 0.88rem;">Link Patient</button>
     </div>
   </div>
 
@@ -501,5 +514,32 @@
       showToast('Error toggling medication.');
     }
   }
+
+  document.getElementById('btnCaregiverLinkPatient')?.addEventListener('click', async () => {
+    const input = document.getElementById('caregiverLinkInput');
+    const identifier = (input?.value || '').trim();
+    if (!identifier) {
+      showToast('Please enter a patient Link Code, Phone, or Gmail.');
+      return;
+    }
+    sound.playClick();
+    try {
+      const res = await fetch('/api/link-account', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier })
+      });
+      const data = await res.json();
+      if (data.success) {
+        sound.playChime();
+        showToast(data.message);
+        setTimeout(() => window.location.reload(), 700);
+      } else {
+        showToast(data.error || 'Could not link patient.');
+      }
+    } catch (e) {
+      showToast('Network error while linking patient.');
+    }
+  });
 </script>
 {% endblock %}

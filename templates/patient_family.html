@@ -108,8 +108,8 @@
   }
 
   .family-avatar-large {
-    width: 96px;
-    height: 96px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -117,7 +117,15 @@
     font-size: 3.2rem;
     margin-bottom: 16px;
     border: 4px solid #FFFFFF;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    overflow: hidden;
+  }
+
+  .family-avatar-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .family-member-name {
@@ -204,7 +212,11 @@
   {% for member in family_members %}
   <div class="family-card-item" id="family-member-{{ member.id }}">
     <div class="family-avatar-large" style="background-color: {{ member.color }};">
-      {{ member.avatar }}
+      {% if member.photo %}
+        <img src="{{ member.photo }}" alt="{{ member.name }}" onerror="this.style.display='none'; this.parentElement.textContent='{{ member.avatar }}';">
+      {% else %}
+        {{ member.avatar }}
+      {% endif %}
     </div>
     <h3 class="family-member-name">{{ member.name }}</h3>
     <span class="family-member-relation">{{ member.relation }}</span>

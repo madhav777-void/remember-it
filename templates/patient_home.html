@@ -447,14 +447,39 @@
   </div>
 
   <div class="greeting-bar">
-    <div class="greeting-text">
-      <h2>Good Day, {{ user.name }} 🙏</h2>
-      <p id="greetingSubtitle">You are safe, comfortable, and surrounded by loved ones at home.</p>
+    <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+      <img src="{{ user.photo if user.photo else '/static/images/patient_bimal.jpg' }}" alt="{{ user.name }}" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid #FFFFFF; box-shadow: 0 4px 12px rgba(0,0,0,0.12);" onerror="this.style.display='none'">
+      <div class="greeting-text">
+        <h2>Good Day, {{ user.name }} 🙏</h2>
+        <p id="greetingSubtitle">You are safe, comfortable, and surrounded by loved ones at home.</p>
+      </div>
     </div>
     <button id="btnListenGreeting" class="btn-voice-speak" aria-label="Tap to listen to greeting aloud">
       <span>🔊</span>
       <span>Tap to Listen</span>
     </button>
+  </div>
+</div>
+
+<!-- 🔗 Linked Caregiver & Family Connection Card -->
+<div class="mood-check-card" style="border-color: #BAE6FD; background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);">
+  <div class="mood-card-header">
+    <div class="mood-card-title">
+      <span style="font-size: 1.7rem;">🔗</span>
+      <div>
+        <h3>Family Account Link</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;">
+          Your Patient Link Code: <strong style="color: var(--primary); font-size: 1rem;">{{ user.link_code or 'REM-7301' }}</strong>
+          {% if linked_caregiver %}
+            • Linked to Caregiver: <strong style="color: #0369A1;">{{ linked_caregiver.name }}</strong>
+          {% endif %}
+        </p>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+      <input type="text" id="patientLinkInput" placeholder="Caregiver Code / Phone / Gmail" style="padding: 9px 14px; border: 1.5px solid #BAE6FD; border-radius: 999px; font-size: 0.9rem; min-width: 220px;">
+      <button type="button" id="btnPatientLinkCaregiver" class="btn-voice-speak" style="padding: 9px 18px; font-size: 0.9rem;">Link Caregiver</button>
+    </div>
   </div>
 </div>
 
@@ -738,5 +763,33 @@
     document.getElementById('patientSosModal').classList.remove('active');
     showToast('Emergency alert closed.');
   }
+
+  // Link Caregiver Account
+  document.getElementById('btnPatientLinkCaregiver')?.addEventListener('click', async () => {
+    const input = document.getElementById('patientLinkInput');
+    const identifier = (input?.value || '').trim();
+    if (!identifier) {
+      showToast('Please enter your caregiver Link Code, Phone, or Gmail.');
+      return;
+    }
+    sound.playClick();
+    try {
+      const res = await fetch('/api/link-account', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier })
+      });
+      const data = await res.json();
+      if (data.success) {
+        sound.playChime();
+        showToast(data.message);
+        setTimeout(() => window.location.reload(), 700);
+      } else {
+        showToast(data.error || 'Could not link caregiver.');
+      }
+    } catch (e) {
+      showToast('Network error while linking account.');
+    }
+  });
 </script>
 {% endblock %}

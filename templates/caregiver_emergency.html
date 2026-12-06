@@ -184,6 +184,74 @@
     line-height: 1.5;
     display: none;
   }
+
+  /* Problem-Wise Doctors Directory */
+  .problem-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .btn-problem-filter {
+    background: var(--surface);
+    border: 2px solid var(--surface-border);
+    border-radius: var(--radius-full);
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text-body);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-problem-filter:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .btn-problem-filter.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px var(--primary-glow);
+  }
+
+  .problem-section-block {
+    margin-bottom: 26px;
+  }
+
+  .problem-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .problem-section-title h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .problem-badge {
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+  }
+
+  .doctor-meta-row {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    line-height: 1.45;
+  }
 </style>
 {% endblock %}
 
@@ -207,94 +275,53 @@
   </a>
 </div>
 
-<!-- Contacts Grid -->
-<div class="contacts-big-grid">
-  
-  <!-- 1. Ambulance -->
-  <div class="contact-tile">
-    <div class="contact-tile-header">
-      <div class="contact-tile-icon" style="background: #FEE2E2; border-color: #FECACA;">🚑</div>
-      <div>
-        <div class="contact-tile-name">Assam Emergency Ambulance</div>
-        <div class="contact-tile-role">Dial 108 (Toll-Free 24/7)</div>
-      </div>
-    </div>
-    <a href="tel:108" class="btn-call-direct sos-emergency">
-      <span>📞</span> Call 108 Immediately
-    </a>
-  </div>
-
-  <!-- 2. National Helpline -->
-  <div class="contact-tile">
-    <div class="contact-tile-header">
-      <div class="contact-tile-icon" style="background: #E0E7FF; border-color: #C7D2FE;">🚨</div>
-      <div>
-        <div class="contact-tile-name">National Emergency Response</div>
-        <div class="contact-tile-role">Dial 112 (Police & Medical)</div>
-      </div>
-    </div>
-    <a href="tel:112" class="btn-call-direct" style="background: #1E293B;">
-      <span>📞</span> Call 112 Helpline
-    </a>
-  </div>
-
-  <!-- 3. Neurologist Doctor -->
-  <div class="contact-tile">
-    <div class="contact-tile-header">
-      <div class="contact-tile-icon" style="background: #E0F2FE; border-color: #BAE6FD;">👨‍⚕️</div>
-      <div>
-        <div class="contact-tile-name">Dr. Sharma (Neurologist)</div>
-        <div class="contact-tile-role">Consulting Dementia Specialist</div>
-      </div>
-    </div>
-    <a href="tel:+919435012345" class="btn-call-direct">
-      <span>📞</span> Call +91 94350 12345
-    </a>
-  </div>
-
-  <!-- 4. Primary Family Contact -->
-  <div class="contact-tile">
-    <div class="contact-tile-header">
-      <div class="contact-tile-icon" style="background: #FEF3C7; border-color: #FDE68A;">👨‍💼</div>
-      <div>
-        <div class="contact-tile-name">Rohit Hazarika (Son)</div>
-        <div class="contact-tile-role">Primary Family Caregiver</div>
-      </div>
-    </div>
-    <a href="tel:+919864054321" class="btn-call-direct">
-      <span>📞</span> Call +91 98640 54321
-    </a>
-  </div>
-
-  <!-- 5. Hospital Clinic -->
-  <div class="contact-tile">
-    <div class="contact-tile-header">
-      <div class="contact-tile-icon" style="background: #ECFDF5; border-color: #A7F3D0;">🏥</div>
-      <div>
-        <div class="contact-tile-name">Guwahati Medical College Hospital</div>
-        <div class="contact-tile-role">Casualty & Memory Clinic Unit</div>
-      </div>
-    </div>
-    <a href="tel:+913612234567" class="btn-call-direct">
-      <span>📞</span> Call +91 361 223 4567
-    </a>
-  </div>
-
-  <!-- 6. Dementia Support Helpline -->
-  <div class="contact-tile">
-    <div class="contact-tile-header">
-      <div class="contact-tile-icon" style="background: #F3E8FF; border-color: #DDD6FE;">🧠</div>
-      <div>
-        <div class="contact-tile-name">Dementia India National Helpline</div>
-        <div class="contact-tile-role">Caregiver Counseling & Support</div>
-      </div>
-    </div>
-    <a href="tel:1800114033" class="btn-call-direct">
-      <span>📞</span> Call 1800-11-4033
-    </a>
-  </div>
-
+<!-- Problem Filter Bar -->
+<div class="problem-filter-bar" role="tablist" aria-label="Filter Doctors by Problem">
+  <button type="button" class="btn-problem-filter active" data-cat="all">🩺 All Problems</button>
+  {% for cat in doctor_categories %}
+  <button type="button" class="btn-problem-filter" data-cat="{{ cat.category }}">
+    <span>{{ cat.icon }}</span>
+    <span>{{ cat.badge }}</span>
+  </button>
+  {% endfor %}
 </div>
+
+<!-- Problem-Wise Real Local Doctors & Hospitals Directory (Guwahati / Assam / NER) -->
+{% for cat in doctor_categories %}
+<div class="problem-section-block" data-category="{{ cat.category }}">
+  <div class="problem-section-title">
+    <span style="font-size: 1.6rem;">{{ cat.icon }}</span>
+    <h3>{{ cat.problem_title }}</h3>
+    <span class="problem-badge" style="background: {{ cat.color }}; color: {{ cat.accent }};">{{ cat.badge }}</span>
+  </div>
+
+  <div class="contacts-big-grid">
+    {% for doc in cat.doctors %}
+    <div class="contact-tile">
+      <div class="contact-tile-header">
+        <div class="contact-tile-icon" style="background: {{ cat.color }}; border-color: {{ cat.color }};">{{ cat.icon }}</div>
+        <div>
+          <div class="contact-tile-name">{{ doc.name }}</div>
+          <div class="contact-tile-role" style="color: {{ cat.accent }};">{{ doc.specialty }}</div>
+        </div>
+      </div>
+
+      <div class="doctor-meta-row">
+        <div>📍 <strong>Location:</strong> {{ doc.location }}</div>
+        <div>🕒 <strong>Hours:</strong> {{ doc.hours }}</div>
+        {% if doc.alt_phone %}
+        <div>☎️ <strong>Alt / Enquiry:</strong> {{ doc.alt_phone }}</div>
+        {% endif %}
+      </div>
+
+      <a href="tel:{{ doc.tel }}" class="btn-call-direct {% if cat.category == 'emergency' %}sos-emergency{% endif %}">
+        <span>📞</span> Call {{ doc.phone }}
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}
 
 <!-- SOS Simulator -->
 <div class="sos-simulator-card">
@@ -320,6 +347,24 @@
 
 {% block scripts %}
 <script>
+  // Problem Category Filtering
+  document.querySelectorAll('.btn-problem-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sound.playClick();
+      document.querySelectorAll('.btn-problem-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const selectedCat = btn.getAttribute('data-cat');
+
+      document.querySelectorAll('.problem-section-block').forEach(block => {
+        if (selectedCat === 'all' || block.getAttribute('data-category') === selectedCat) {
+          block.style.display = 'block';
+        } else {
+          block.style.display = 'none';
+        }
+      });
+    });
+  });
+
   async function testSosDispatch() {
     sound.playClick();
     const logBox = document.getElementById('dispatchLog');
@@ -331,12 +376,13 @@
       const data = await res.json();
       sound.playChime();
       showToast('Emergency SOS dispatch verified!');
+      const contactsList = (data.contacts_alerted || []).map(c => `${c.role} (${c.phone})`).join(', ');
       logBox.innerHTML = `
 [DISPATCH VERIFIED - STATUS: ${data.status}]<br>
 Target Patient: ${data.patient}<br>
 Safe Zone: ${data.location}<br>
 Coordinates: Lat ${data.coordinates.lat}, Lng ${data.coordinates.lng}<br>
-Contacts Alerted: 108 Ambulance, 112 National Police, Dr. Sharma (+91-94350-12345), Rohit Hazarika (+91-98640-54321)<br>
+Contacts Alerted: ${contactsList}<br>
 Timestamp: ${new Date().toISOString()}<br>
 Alert Pipeline: Active & Healthy.
       `;
