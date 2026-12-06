@@ -1,0 +1,631 @@
+{% extends "base.html" %}
+
+{% block title %}About & Clinical Data Source | Remember It{% endblock %}
+
+{% block extra_head %}
+<style>
+  .about-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .about-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .about-header-left h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .btn-back-about {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 2px solid var(--surface-border);
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-body);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-back-about:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  /* Nursing Home Data Source Hero Card */
+  .source-hero-card {
+    background: var(--surface);
+    border: 2px solid var(--surface-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 860px) {
+    .source-hero-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .source-image-wrap {
+    position: relative;
+    min-height: 290px;
+    background: #E2E8F0;
+  }
+
+  .source-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .source-image-caption {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(6px);
+    color: #FFFFFF;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .source-details-body {
+    padding: 30px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .source-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    font-size: 0.84rem;
+    font-weight: 800;
+    width: fit-content;
+  }
+
+  .source-details-body h3 {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--text-main);
+    line-height: 1.2;
+  }
+
+  .source-address-box {
+    background: var(--surface-alt);
+    border: 1.5px solid var(--surface-border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text-body);
+    font-weight: 600;
+  }
+
+  .contributor-note {
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-size: 0.94rem;
+    color: #78350F;
+    font-weight: 700;
+  }
+
+  /* Main Purpose Banner */
+  .purpose-banner {
+    background: linear-gradient(135deg, #1D5A4E 0%, #2E7D6E 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-xl);
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .purpose-banner h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .purpose-banner p {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #E6F5F2;
+    font-weight: 500;
+  }
+
+  /* 22 Clinical Modules Specification Grid */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .spec-card {
+    background: var(--surface);
+    border: 2px solid var(--surface-border);
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .spec-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--surface-border);
+  }
+
+  .spec-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.9rem;
+    color: var(--text-body);
+    line-height: 1.55;
+  }
+
+  .spec-card li {
+    margin-bottom: 3px;
+  }
+
+  .ot-subgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .ot-subcard {
+    background: var(--surface-alt);
+    border: 1.5px solid var(--surface-border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+  }
+
+  .ot-subcard h5 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 8px;
+  }
+
+  .ot-subcard ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-header">
+  <div class="about-header-left">
+    {% if user %}
+      <a href="{{ '/caregiver' if user.role == 'caregiver' else '/patient' }}" class="btn-back-about">← Back to Dashboard</a>
+    {% else %}
+      <a href="/auth" class="btn-back-about">← Back to Sign In</a>
+    {% endif %}
+    <h2>ℹ️ About & Clinical Data Source</h2>
+  </div>
+</div>
+
+<!-- Clinical Data Source Card (Heanton Nursing Home) -->
+<div class="source-hero-card">
+  <div class="source-image-wrap">
+    <img src="/static/images/heanton_nursing_home.jpg" alt="Heanton Nursing Home, Heanton Punchardon, North Devon">
+    <span class="source-image-caption">🏥 Heanton Nursing Home • North Devon, UK</span>
+  </div>
+
+  <div class="source-details-body">
+    <span class="source-pill">📚 Clinical Care Framework & Data Source</span>
+    <h3>Heanton Nursing Home</h3>
+    <p style="font-size: 0.98rem; color: var(--text-muted); font-weight: 600;">
+      The 22-module dementia care documentation standards, person-centred monitoring protocols, and Individual Life Story framework used in <strong>Remember It</strong> are sourced from real-world clinical dementia nursing practices at:
+    </p>
+
+    <div class="source-address-box">
+      <div><strong>📍 Address:</strong> Heanton Nursing Home, Heanton Punchardon, North Devon, EX31 4DJ</div>
+      <div><strong>📞 Main:</strong> <a href="tel:01271813744" style="color: var(--primary); font-weight: 800; text-decoration: none;">01271 813 744</a></div>
+      <div><strong>📠 Fax:</strong> 0843 290 5324</div>
+    </div>
+
+    <div class="contributor-note">
+      🙏 <strong>Clinical Data Provided By:</strong> Arti Sharma
+    </div>
+  </div>
+</div>
+
+<!-- Main Purpose of the App -->
+<div class="purpose-banner">
+  <h3><span>🌱</span> Main Purpose of the App</h3>
+  <p>
+    The main purpose is to provide a complete digital dementia care management system where nurses and care staff can record, monitor and review every aspect of a patient’s daily life, health, medication, behaviour, meaningful activities, safety and wellbeing.
+  </p>
+  <p style="margin-top: 10px;">
+    The app promotes person-centred care, dignity, independence, meaningful engagement, safeguarding and better communication between care staff, healthcare professionals and families.
+  </p>
+</div>
+
+<!-- Special Feature: Individual Dementia Life Story Profile -->
+<div class="spec-card" style="margin-bottom: 24px; border-color: #B2DFDB; background: linear-gradient(135deg, #FFFFFF 0%, #F0F7F5 100%);">
+  <div class="spec-card-title" style="font-size: 1.3rem;">
+    <span>📖</span>
+    <span>Special Feature: Individual Dementia Life Story Profile</span>
+  </div>
+  <p style="font-size: 0.95rem; color: var(--text-muted); font-weight: 600;">Every patient has a personalised profile containing:</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px;">
+    <ul>
+      <li>Their childhood and family background</li>
+      <li>Previous occupation and working life</li>
+      <li>Favourite hobbies &amp; music and songs</li>
+      <li>Important life events &amp; favourite foods and drinks</li>
+    </ul>
+    <ul>
+      <li>Important people in their life</li>
+      <li>Cultural and religious preferences</li>
+      <li>Things that make them happy &amp; things that cause distress</li>
+      <li>Personal routines, preferences &amp; what helps them feel safe</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 22 Clinical Care Modules Specification -->
+<h3 style="font-family: var(--font-heading); font-size: 1.55rem; font-weight: 800; margin-bottom: 16px; color: var(--text-main);">
+  📋 Complete 22-Module Dementia Care Specification
+</h3>
+
+<div class="spec-grid">
+  <div class="spec-card">
+    <div class="spec-card-title">1. Patient Profile</div>
+    <ul>
+      <li>Patient full name and photograph</li>
+      <li>Date of birth and room number</li>
+      <li>Medical history and diagnosis</li>
+      <li>Allergies and medical alerts</li>
+      <li>Next of kin and emergency contacts</li>
+      <li>GP and healthcare professional details</li>
+      <li>Personal preferences and individual needs</li>
+      <li>Communication needs and preferred language</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">2. Medication Management</div>
+    <ul>
+      <li>Medication name, dosage and administration time</li>
+      <li>Medication administration records (MAR)</li>
+      <li>Given, refused, omitted or withheld medication</li>
+      <li>PRN medication, reason &amp; effectiveness</li>
+      <li>Medication side effects and reactions</li>
+      <li>Medication reviews and changes</li>
+      <li>Pharmacy, prescription info &amp; allergy alerts</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">3. Mood &amp; Behaviour Monitoring</div>
+    <ul>
+      <li>Daily mood records (happy, sad, anxious, confused, angry, withdrawn)</li>
+      <li>Behaviour changes throughout the day</li>
+      <li>Agitation, aggression, wandering &amp; restlessness</li>
+      <li>Anxiety and distress episodes</li>
+      <li>Possible triggers &amp; what helped calm down</li>
+      <li>Staff interventions, outcomes &amp; behaviour trends</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">5. Food and Fluid Monitoring</div>
+    <ul>
+      <li>Breakfast, lunch, dinner and snacks</li>
+      <li>Food intake and percentage consumed</li>
+      <li>Daily fluid intake &amp; nutritional concerns</li>
+      <li>Food preferences, dislikes &amp; special diets</li>
+      <li>Allergies, swallowing difficulties &amp; choking risks</li>
+      <li>SALT recommendations &amp; weight monitoring</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">6. Health Monitoring</div>
+    <ul>
+      <li>Blood pressure, pulse &amp; temperature</li>
+      <li>Respiratory rate &amp; oxygen saturation</li>
+      <li>Blood glucose &amp; NEWS2 observations</li>
+      <li>Pain assessment, weight and BMI</li>
+      <li>General health changes &amp; clinical escalation records</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">7. Safeguarding</div>
+    <ul>
+      <li>Physical, emotional, verbal &amp; financial abuse monitoring</li>
+      <li>Neglect, self-neglect &amp; unexplained bruises/marks</li>
+      <li>Patient-to-patient incidents &amp; missing person concerns</li>
+      <li>Date, time, location &amp; immediate actions taken</li>
+      <li>Body maps, manager notifications, external referrals &amp; outcomes</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">8. Moving and Handling</div>
+    <ul>
+      <li>Individual moving and handling assessment</li>
+      <li>Independent or assisted (1-person / 2-person) mobility</li>
+      <li>Hoist requirements, standing aids &amp; slide sheets</li>
+      <li>Wheelchair, walking frame &amp; bed/chair transfers</li>
+      <li>Repositioning, weight-bearing ability &amp; equipment checks</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">9. Falls Prevention &amp; Incident Management</div>
+    <ul>
+      <li>Falls risk assessment &amp; previous falls history</li>
+      <li>Date, time, location, witnessed or unwitnessed falls</li>
+      <li>Injury assessment, post-fall &amp; GCS/neuro observations</li>
+      <li>Emergency services, family &amp; manager informed</li>
+      <li>Incident reporting &amp; preventative follow-up</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">10. Personal Care and Hygiene</div>
+    <ul>
+      <li>Bathing, showering &amp; oral hygiene</li>
+      <li>Dressing, grooming, hair care &amp; nail care</li>
+      <li>Toileting assistance &amp; continence care</li>
+      <li>Personal preferences, choices &amp; level of assistance</li>
+      <li>Recording refusal of personal care</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">11. Continence Monitoring</div>
+    <ul>
+      <li>Urine output where clinically indicated</li>
+      <li>Bowel movements, constipation &amp; diarrhoea</li>
+      <li>Continence products &amp; toileting schedule</li>
+      <li>Catheter care, fluid intake &amp; changes/concerns</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">12. Sleep and Night Monitoring</div>
+    <ul>
+      <li>Bedtime, waking time &amp; sleep duration</li>
+      <li>Night-time waking, restlessness &amp; wandering</li>
+      <li>Night-time agitation &amp; sleep disturbances</li>
+      <li>Interventions provided &amp; sleep patterns/trends</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">13. Skin Integrity and Pressure Care</div>
+    <ul>
+      <li>Skin assessments &amp; pressure area monitoring</li>
+      <li>Pressure ulcer, wound &amp; dressing records</li>
+      <li>Repositioning schedules &amp; pressure-relieving equipment</li>
+      <li>Body maps, skin changes &amp; clinical escalation</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">14. Mental Capacity &amp; Legal Documentation</div>
+    <ul>
+      <li>Mental Capacity Assessments &amp; Best Interests Decisions</li>
+      <li>DoLS authorisation and review dates</li>
+      <li>Relevant legal documentation &amp; consent records</li>
+      <li>Patient involvement, restrictive practice &amp; least restrictive care</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">15. Infection Prevention and Control</div>
+    <ul>
+      <li>Infection monitoring, signs &amp; symptoms</li>
+      <li>Isolation &amp; PPE requirements</li>
+      <li>Hand hygiene records &amp; infection control precautions</li>
+      <li>Antibiotic treatment records &amp; escalation</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">16. Emergency and Fire Safety</div>
+    <ul>
+      <li>Emergency contacts &amp; individual emergency care plans</li>
+      <li>PEEP (Personal Emergency Evacuation Plan)</li>
+      <li>Fire evacuation assistance &amp; mobility requirements</li>
+      <li>Emergency medical info &amp; escalation instructions</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">17. Family Communication</div>
+    <ul>
+      <li>Family visits, telephone calls &amp; feedback</li>
+      <li>Important updates, appointments &amp; meetings</li>
+      <li>Changes in health or behaviour</li>
+      <li>Family involvement in care planning &amp; communication records</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">18. Appointments &amp; Professional Reviews</div>
+    <ul>
+      <li>GP, hospital &amp; community nursing visits</li>
+      <li>Occupational Therapist, Physiotherapy &amp; SALT reviews</li>
+      <li>Dietitian &amp; mental health team reviews</li>
+      <li>Appointment outcomes &amp; follow-up actions</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">19. Care Plans and Risk Assessments</div>
+    <ul>
+      <li>Individualised, dementia &amp; personal care plans</li>
+      <li>Nutrition, hydration, falls &amp; moving/handling plans</li>
+      <li>Behaviour support, skin integrity &amp; end-of-life care plans</li>
+      <li>Regular reviews and updates</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">20. Daily Shift Handover</div>
+    <ul>
+      <li>Morning, afternoon &amp; night shift records</li>
+      <li>Changes in condition, meds, mood, diet, falls &amp; safeguarding</li>
+      <li>Appointments, follow-up tasks &amp; outstanding actions</li>
+      <li>Staff handover confirmation</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">21. Reports and Analytics</div>
+    <ul>
+      <li>Daily care summary, weekly mood &amp; monthly activity reports</li>
+      <li>Medication refusal, falls trends &amp; food/fluid intake trends</li>
+      <li>Sleep patterns, weight charts, safeguarding &amp; progress reports</li>
+    </ul>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-card-title">22. App Security &amp; Staff Management</div>
+    <ul>
+      <li>Individual staff login &amp; role-based access (Nurses, Assistants, Managers, Admins)</li>
+      <li>Patient confidentiality, timestamps &amp; staff ID on every entry</li>
+      <li>Audit trail, automatic session timeout &amp; UK GDPR compliance</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Module 4 Full Breakdown: Occupational Therapy & Meaningful Activities -->
+<div class="spec-card" style="margin-bottom: 30px;">
+  <div class="spec-card-title" style="font-size: 1.25rem;">
+    <span>🎨</span>
+    <span>4. Occupational Therapy and Meaningful Activities (Sub-Modules A–I)</span>
+  </div>
+  <div class="ot-subgrid">
+    <div class="ot-subcard">
+      <h5>A. Cognitive Stimulation</h5>
+      <ul>
+        <li>Memory games, word searches &amp; crosswords</li>
+        <li>Jigsaw puzzles, matching &amp; picture recognition</li>
+        <li>Number/counting, simple quizzes, reading books</li>
+        <li>Reminiscence therapy, family photos &amp; familiar objects</li>
+      </ul>
+    </div>
+    <div class="ot-subcard">
+      <h5>B. Creative &amp; Sensory</h5>
+      <ul>
+        <li>Painting, colouring, drawing &amp; sketching</li>
+        <li>Craft, knitting, sewing, flower arranging, clay</li>
+        <li>Sensory boxes, touch/texture, aromatherapy, hand massage &amp; water sensory</li>
+      </ul>
+    </div>
+    <div class="ot-subcard">
+      <h5>C. Music &amp; Entertainment</h5>
+      <ul>
+        <li>Favourite songs, singing sessions &amp; instruments</li>
+        <li>Music reminiscence, TV programmes &amp; old films</li>
+        <li>Dancing/movement &amp; religious/cultural music</li>
+      </ul>
+    </div>
+    <div class="ot-subcard">
+      <h5>D. Physical &amp; Movement</h5>
+      <ul>
+        <li>Morning stretching, chair exercises &amp; walking</li>
+        <li>Gentle exercise groups, ball games, gardening</li>
+        <li>Dancing, supported mobility &amp; physiotherapy</li>
+      </ul>
+    </div>
+    <div class="ot-subcard">
+      <h5>E. Daily Living &amp; Independence</h5>
+      <ul>
+        <li>Folding clothes/towels, sorting laundry &amp; cutlery</li>
+        <li>Setting tables, simple snacks, washing dishes</li>
+        <li>Brushing hair, choosing clothes, grooming &amp; plants</li>
+      </ul>
+    </div>
+    <div class="ot-subcard">
+      <h5>F. Social &amp; Group</h5>
+      <ul>
+        <li>Group discussions, coffee mornings &amp; tea parties</li>
+        <li>Birthdays, board games, bingo, group singing</li>
+        <li>Gardening clubs, family sessions &amp; community outings</li>
+      </ul>
+    </div>
+    <div class="ot-subcard">
+      <h5>G. Outdoor &amp; Reminiscence</h5>
+      <ul>
+        <li>Garden walks, sitting outdoors, bird watching</li>
+        <li>Old photographs, previous jobs, holidays</li>
+        <li>Traditional cooking &amp; cultural festivals</li>
+      </ul>
+    </div>
+    <div class="ot-subcard">
+      <h5>H. Individual Preferences</h5>
+      <ul>
+        <li>Favourite activities, hobbies, music &amp; singers</li>
+        <li>Previous occupation, favourite foods/drinks</li>
+        <li>Dislikes, cultural/religious needs &amp; calming activities</li>
+      </ul>
+    </div>
+    <div class="ot-subcard">
+      <h5>I. Activity Recording</h5>
+      <ul>
+        <li>Activity name, date/time, individual/group &amp; duration</li>
+        <li>Participation (independent/prompted/assisted)</li>
+        <li>Mood before/after, interest, accepted/declined &amp; staff comments</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -877,6 +877,12 @@ def patient_lifestory():
         life_story=DEFAULT_LIFE_STORY
     )
 
+@app.route('/about', methods=['GET'])
+def about_page():
+    """Dedicated About & Clinical Data Source page (Heanton Nursing Home)."""
+    user = get_current_user()
+    return render_template('about.html', user=user)
+
 # ── API Routes (Preserved & Extended) ────────────────────────────────────────
 
 @app.route('/api/health', methods=['GET'])

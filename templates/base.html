@@ -485,6 +485,10 @@
             <span>📸</span>
             <span>Loved Ones</span>
           </a>
+          <a href="/about" class="nav-link-item {% if request.path == '/about' %}active{% endif %}">
+            <span>ℹ️</span>
+            <span>About</span>
+          </a>
         {% else %}
           <a href="/caregiver" class="nav-link-item {% if request.path == '/caregiver' %}active{% endif %}">
             <span>📊</span>
@@ -509,6 +513,10 @@
           <a href="/caregiver/emergency" class="nav-link-item {% if request.path == '/caregiver/emergency' %}active{% endif %}">
             <span>🚨</span>
             <span>Emergency Contacts</span>
+          </a>
+          <a href="/about" class="nav-link-item {% if request.path == '/about' %}active{% endif %}">
+            <span>ℹ️</span>
+            <span>About</span>
           </a>
         {% endif %}
       </nav>
